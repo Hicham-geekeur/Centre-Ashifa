@@ -2,12 +2,13 @@
 
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
-import { BookOpenText, Brain, Sparkles } from "lucide-react";
+import { BookOpenText, Brain, HandHeart, Sparkles } from "lucide-react";
 import { type ReactNode } from "react";
 
 const iconMap = {
   BookOpenText,
   Brain,
+  HandHeart,
   Sparkles,
 } as const;
 
