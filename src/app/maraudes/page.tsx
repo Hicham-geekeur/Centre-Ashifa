@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
 import {
   ChefHat,
@@ -11,9 +10,7 @@ import {
   HeartHandshake,
   EyeOff,
   ClipboardList,
-  Phone,
   Mail,
-  ArrowRight,
   Lock,
   Heart,
   MessageCircle,
@@ -440,17 +437,10 @@ export default function MaraudesPage() {
                   </a>
                 </Button>
                 <Button asChild size="lg" variant="outline">
-                  <a href={`tel:${siteConfig.phone.primary}`}>
-                    <Phone className="mr-2 h-4 w-4" />
-                    {siteConfig.phone.display}
-                  </a>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <Link href="/contact">
+                  <a href={`mailto:${siteConfig.email}`}>
                     <Mail className="mr-2 h-4 w-4" />
-                    Nous écrire
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
+                    {siteConfig.email}
+                  </a>
                 </Button>
                 <Button asChild size="lg" variant="outline">
                   <a href="#soutenir">
