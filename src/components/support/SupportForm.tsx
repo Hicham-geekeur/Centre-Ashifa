@@ -9,6 +9,7 @@ import {
   DONATION_MIN,
   DONATION_MAX,
   MEMBERSHIP_TIERS,
+  type SupportProject,
 } from "@/lib/validations";
 
 type Tab = "don" | "mensuel";
@@ -16,7 +17,13 @@ type Interval = "once" | "month";
 
 const IDENTITY = { firstName: "", lastName: "", email: "" };
 
-export function SupportForm({ initialTab = "don" }: { initialTab?: Tab }) {
+export function SupportForm({
+  initialTab = "don",
+  project = "general",
+}: {
+  initialTab?: Tab;
+  project?: SupportProject;
+}) {
   const [tab, setTab] = useState<Tab>(initialTab);
   const [interval, setDonationInterval] = useState<Interval>("once");
   const [donation, setDonation] = useState<number>(20);
@@ -53,6 +60,7 @@ export function SupportForm({ initialTab = "don" }: { initialTab?: Tab }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...identity,
+          project,
           kind: tab === "don" ? "donation" : "membership",
           interval: effectiveInterval,
           amount,

@@ -60,12 +60,22 @@ export function buildSupportSessionParams(
   baseUrl: string
 ): Stripe.Checkout.SessionCreateParams {
   const recurring = input.interval === "month";
+  const project = input.project ?? "general";
+  const target =
+    project === "maraudes" ? "Ashifa Maraudes" : "l'association Ashifa";
   const name =
     input.kind === "membership"
-      ? "Soutien mensuel à l'association Ashifa"
+      ? `Soutien mensuel à ${target}`
       : recurring
-        ? "Don mensuel à l'association Ashifa"
-        : "Don à l'association Ashifa";
+        ? `Don mensuel à ${target}`
+        : `Don à ${target}`;
+  const metadata = {
+    kind: input.kind,
+    project,
+    supportId: input.supportId,
+    interval: input.interval,
+    amount: String(input.amount),
+  };
 
   return {
     mode: recurring ? "subscription" : "payment",
@@ -82,13 +92,11 @@ export function buildSupportSessionParams(
         },
       },
     ],
-    metadata: {
-      kind: input.kind,
-      supportId: input.supportId,
-      interval: input.interval,
-      amount: String(input.amount),
-    },
+    metadata,
+    // Les paiements mensuels suivants gardent l'affectation au projet.
+    ...(recurring ? { subscription_data: { metadata } } : {}),
     success_url: `${baseUrl}/soutenir/merci?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${baseUrl}/soutenir`,
+    cancel_url:
+      project === "maraudes" ? `${baseUrl}/maraudes#soutenir` : `${baseUrl}/soutenir`,
   };
 }

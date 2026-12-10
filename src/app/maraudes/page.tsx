@@ -14,12 +14,18 @@ import {
   Phone,
   Mail,
   ArrowRight,
+  Lock,
+  Heart,
+  MessageCircle,
 } from "lucide-react";
 import { ServiceHero } from "@/components/services/ServiceHero";
 import { AnimatedSection } from "@/components/shared/AnimatedSection";
-import { RibCard } from "@/components/maraudes/RibCard";
+import { SupportForm } from "@/components/support/SupportForm";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
+
+/** Groupe WhatsApp des bénévoles Ashifa Maraudes. */
+const WHATSAPP_BENEVOLES = "https://chat.whatsapp.com/EZsZ7RdpFQ4JyvjRBtaf44";
 
 export const metadata: Metadata = {
   title: "Ashifa Maraudes — Solidarité, entraide et dignité",
@@ -95,10 +101,99 @@ export default function MaraudesPage() {
         subtitle="Solidarité, entraide et dignité : aller à la rencontre des personnes en situation de précarité à Strasbourg et ses environs."
       />
 
+      {/* Don : mis en avant tout en haut */}
+      <section id="soutenir" className="pb-20 scroll-mt-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            <AnimatedSection>
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                Offrez un repas chaud, une présence, un peu de dignité
+              </h2>
+              <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
+                Chaque don aide à préparer des repas, acheter des produits
+                d&apos;hygiène, des couvertures et des vêtements chauds pour les
+                personnes sans-abri et les étudiants en précarité de Strasbourg.
+              </p>
+              <ul className="mt-8 space-y-4">
+                <li className="flex gap-3">
+                  <Heart className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                  <span>
+                    <span className="font-medium">100 % affecté aux maraudes</span>
+                    <span className="block text-sm text-muted-foreground">
+                      Les dons faits depuis cette page vont au projet Ashifa
+                      Maraudes.
+                    </span>
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <ClipboardList className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                  <span>
+                    <span className="font-medium">Un suivi transparent</span>
+                    <span className="block text-sm text-muted-foreground">
+                      Dons et dépenses du projet font l&apos;objet d&apos;un
+                      suivi.
+                    </span>
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <Lock className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                  <span>
+                    <span className="font-medium">Paiement sécurisé</span>
+                    <span className="block text-sm text-muted-foreground">
+                      Par carte via Stripe, en moins d&apos;une minute. Don
+                      mensuel résiliable à tout moment.
+                    </span>
+                  </span>
+                </li>
+              </ul>
+            </AnimatedSection>
+            <AnimatedSection delay={0.1}>
+              <SupportForm project="maraudes" />
+            </AnimatedSection>
+          </div>
+        </div>
+      </section>
+
+      {/* Participer autrement : bénévolat via WhatsApp */}
+      <section id="benevole" className="pb-20 scroll-mt-24">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <AnimatedSection>
+            <div className="flex flex-col items-start gap-6 rounded-2xl border border-[#25D366]/30 bg-[#25D366]/5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div className="flex gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#25D366]/15">
+                  <MessageCircle className="h-6 w-6 text-[#128C7E]" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold">
+                    Participer autrement : devenez bénévole
+                  </h2>
+                  <p className="mt-1 text-muted-foreground">
+                    Cuisiner, conditionner, conduire, participer aux
+                    maraudes… selon vos disponibilités. Rejoignez le groupe
+                    WhatsApp des bénévoles pour être informé des prochaines
+                    actions.
+                  </p>
+                </div>
+              </div>
+              <Button
+                asChild
+                size="lg"
+                className="shrink-0 bg-[#25D366] text-white hover:bg-[#1ebe5b]"
+              >
+                <a href={WHATSAPP_BENEVOLES} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="mr-2 h-4 w-4" />
+                  Rejoindre le groupe WhatsApp
+                </a>
+              </Button>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
       {/* Présentation */}
       <section className="py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
-          <AnimatedSection className="lg:col-span-3">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <AnimatedSection>
             <div className="space-y-5 text-lg text-muted-foreground leading-relaxed">
               <p>
                 L&apos;association Ashifa développe une nouvelle branche dédiée
@@ -131,21 +226,14 @@ export default function MaraudesPage() {
               </p>
             </div>
           </AnimatedSection>
-          <AnimatedSection delay={0.1} className="lg:col-span-2">
-            <Photo
-              src="/images/maraudes/sacs-repas.jpg"
-              alt="Bénévoles préparant des sacs de repas sous un barnum"
-              className="aspect-[4/5]"
-            />
-          </AnimatedSection>
         </div>
       </section>
 
       {/* Bandeau photo */}
       <section className="relative h-[340px] sm:h-[420px] overflow-hidden">
         <Image
-          src="/images/maraudes/preparation-repas.jpg"
-          alt="Bénévoles gantés conditionnant des repas chauds"
+          src="/images/maraudes/tri-denrees.jpg"
+          alt="Mains gantées triant des denrées et des conserves"
           fill
           sizes="100vw"
           className="object-cover"
@@ -229,15 +317,8 @@ export default function MaraudesPage() {
 
       {/* Bénévoles */}
       <section className="py-20 bg-accent/30">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
-          <AnimatedSection className="lg:col-span-2 order-last lg:order-first">
-            <Photo
-              src="/images/maraudes/benevoles.jpg"
-              alt="Équipe de bénévoles de dos, en t-shirts « Volunteer », servant des repas"
-              className="aspect-[4/5]"
-            />
-          </AnimatedSection>
-          <AnimatedSection className="lg:col-span-3">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <AnimatedSection>
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
               Un projet porté par les bénévoles
             </h2>
@@ -266,21 +347,16 @@ export default function MaraudesPage() {
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <AnimatedSection>
-            <div className="mb-14 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="mb-14 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Photo
                 src="/images/maraudes/cuisine.jpg"
                 alt="Marmites sur le feu pour la préparation des repas chauds"
-                className="aspect-[4/3] sm:aspect-[3/4]"
-              />
-              <Photo
-                src="/images/maraudes/tri-denrees.jpg"
-                alt="Mains gantées triant des denrées et des conserves"
-                className="aspect-[4/3] sm:aspect-[3/4]"
+                className="aspect-[4/3]"
               />
               <Photo
                 src="/images/maraudes/vetements.jpg"
                 alt="Pile de vêtements chauds collectés"
-                className="aspect-[4/3] sm:aspect-[3/4]"
+                className="aspect-[4/3]"
               />
             </div>
           </AnimatedSection>
@@ -340,9 +416,9 @@ export default function MaraudesPage() {
       </section>
 
       {/* Rejoindre / soutenir */}
-      <section id="soutenir" className="py-20 bg-accent/30 scroll-mt-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+      <section className="py-20 bg-accent/30">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div>
             <AnimatedSection>
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
                 Rejoindre le projet
@@ -352,8 +428,18 @@ export default function MaraudesPage() {
                 soutenir les maraudes Ashifa ? Contactez-nous afin de rejoindre
                 l&apos;équipe ou connaître les besoins actuels du projet.
               </p>
-              <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                <Button asChild size="lg">
+              <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+                <Button
+                  asChild
+                  size="lg"
+                  className="bg-[#25D366] text-white hover:bg-[#1ebe5b]"
+                >
+                  <a href={WHATSAPP_BENEVOLES} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle className="mr-2 h-4 w-4" />
+                    Groupe WhatsApp bénévoles
+                  </a>
+                </Button>
+                <Button asChild size="lg" variant="outline">
                   <a href={`tel:${siteConfig.phone.primary}`}>
                     <Phone className="mr-2 h-4 w-4" />
                     {siteConfig.phone.display}
@@ -366,10 +452,13 @@ export default function MaraudesPage() {
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
+                <Button asChild size="lg" variant="outline">
+                  <a href="#soutenir">
+                    <Heart className="mr-2 h-4 w-4" />
+                    Faire un don
+                  </a>
+                </Button>
               </div>
-            </AnimatedSection>
-            <AnimatedSection delay={0.1}>
-              <RibCard />
             </AnimatedSection>
           </div>
         </div>

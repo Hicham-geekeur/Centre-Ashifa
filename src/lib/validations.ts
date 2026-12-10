@@ -38,7 +38,12 @@ export const DONATION_MIN = 1;
 export const DONATION_MAX = 10000;
 export const MEMBERSHIP_TIERS = [5, 10, 20] as const;
 
+/** Projet auquel le don est affecté (même compte Stripe, suivi via metadata). */
+export const SUPPORT_PROJECTS = ["general", "maraudes"] as const;
+export type SupportProject = (typeof SUPPORT_PROJECTS)[number];
+
 const supportBase = {
+  project: z.enum(SUPPORT_PROJECTS).optional(),
   firstName: z.string().min(2, "Le prénom doit contenir au moins 2 caractères"),
   lastName: z.string().min(2, "Le nom doit contenir au moins 2 caractères"),
   email: z.string().email("Adresse email invalide"),

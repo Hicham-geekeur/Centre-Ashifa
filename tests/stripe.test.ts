@@ -41,7 +41,7 @@ describe("buildSupportSessionParams", () => {
     expect(p.mode).toBe("payment");
     expect(p.line_items![0].price_data!.unit_amount).toBe(3700);
     expect(p.line_items![0].price_data!.recurring).toBeUndefined();
-    expect(p.metadata).toEqual({ kind: "donation", supportId: "SUP-1", interval: "once", amount: "37" });
+    expect(p.metadata).toEqual({ kind: "donation", project: "general", supportId: "SUP-1", interval: "once", amount: "37" });
     expect(p.success_url).toBe("https://x.fr/soutenir/merci?session_id={CHECKOUT_SESSION_ID}");
     expect(p.cancel_url).toBe("https://x.fr/soutenir");
   });
@@ -58,5 +58,26 @@ describe("buildSupportSessionParams", () => {
     expect(name).toContain("Soutien mensuel");
     expect(name).not.toMatch(/cotisation|adhésion|bienfaiteur|membre/i);
     expect(p.metadata!.kind).toBe("membership");
+  });
+});
+
+describe("buildSupportSessionParams — projet maraudes", () => {
+  const base = { firstName: "Ali", lastName: "Ben", email: "ali@example.com", supportId: "SUP-2" };
+  it("étiquette le don et le libellé pour les maraudes", () => {
+    const p = buildSupportSessionParams({ ...base, project: "maraudes", kind: "donation", interval: "once", amount: 15 }, "https://x.fr");
+    expect(p.metadata!.project).toBe("maraudes");
+    expect(p.line_items![0].price_data!.product_data!.name).toBe("Don à Ashifa Maraudes");
+    expect(p.cancel_url).toBe("https://x.fr/maraudes#soutenir");
+    expect(p.subscription_data).toBeUndefined();
+  });
+  it("propage le projet aux abonnements mensuels", () => {
+    const p = buildSupportSessionParams({ ...base, project: "maraudes", kind: "donation", interval: "month", amount: 10 }, "https://x.fr");
+    expect(p.subscription_data!.metadata!.project).toBe("maraudes");
+  });
+  it("sans projet → général, comme avant", () => {
+    const p = buildSupportSessionParams({ ...base, kind: "donation", interval: "once", amount: 15 }, "https://x.fr");
+    expect(p.metadata!.project).toBe("general");
+    expect(p.line_items![0].price_data!.product_data!.name).toBe("Don à l'association Ashifa");
+    expect(p.cancel_url).toBe("https://x.fr/soutenir");
   });
 });

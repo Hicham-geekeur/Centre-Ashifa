@@ -4,6 +4,8 @@ import { join } from "path";
 export interface SupportEntry {
   id: string;
   kind: "donation" | "membership";
+  /** Projet affecté ; absent = général (entrées antérieures). */
+  project?: "general" | "maraudes";
   interval: "once" | "month";
   /** Montant en euros */
   amount: number;

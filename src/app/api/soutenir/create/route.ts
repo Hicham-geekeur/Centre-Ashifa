@@ -25,6 +25,7 @@ export async function POST(req: NextRequest) {
     saveSupportEntry({
       id: supportId,
       kind: data.kind,
+      project: data.project ?? "general",
       interval: data.interval,
       amount: data.amount,
       firstName: data.firstName,
