@@ -4,10 +4,11 @@ export const mainNavItems = [
     label: "Nos Services",
     href: "#",
     children: [
-      { label: "Roqya-thérapie", href: "/roqya-thérapie" },
-      { label: "Thérapie cognitive (TCC)", href: "/thérapie-cognitive" },
+      { label: "Roqya-thérapie", href: "/roqya-therapie" },
+      { label: "Thérapie cognitive (TCC)", href: "/therapie-cognitive" },
     ],
   },
+  { label: "Maraudes", href: "/maraudes" },
   { label: "Le Livre", href: "/livre" },
   {
     label: "Découvrir",
@@ -23,8 +24,9 @@ export const mainNavItems = [
 
 export const footerNavItems = {
   services: [
-    { label: "Roqya-thérapie", href: "/roqya-thérapie" },
-    { label: "Thérapie cognitive (TCC)", href: "/thérapie-cognitive" },
+    { label: "Roqya-thérapie", href: "/roqya-therapie" },
+    { label: "Thérapie cognitive (TCC)", href: "/therapie-cognitive" },
+    { label: "Ashifa Maraudes", href: "/maraudes" },
   ],
   informations: [
     { label: "À propos", href: "/a-propos" },

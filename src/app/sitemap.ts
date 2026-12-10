@@ -13,13 +13,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/roqya-thérapie`,
+      url: `${baseUrl}/roqya-therapie`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/thérapie-cognitive`,
+      url: `${baseUrl}/therapie-cognitive`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/maraudes`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,

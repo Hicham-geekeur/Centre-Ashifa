@@ -18,7 +18,7 @@ const services = [
     title: "Roqya-thérapie",
     description:
       "Accompagnement par les mots du Saint Coran. Combattre le mal-être d'origine occulte : sihr, mauvais oeil, mass, waswas, hasad.",
-    href: "/roqya-thérapie",
+    href: "/roqya-therapie",
     color: "bg-primary/10 text-primary",
     free: true,
   },
@@ -27,7 +27,7 @@ const services = [
     title: "Thérapie Cognitive (TCC)",
     description:
       "Reconnaissance et modification des pensées et comportements problématiques. Une approche scientifique et éprouvée pour retrouver l'équilibre.",
-    href: "/thérapie-cognitive",
+    href: "/therapie-cognitive",
     color: "bg-blue-50 text-blue-600",
     free: true,
   },
